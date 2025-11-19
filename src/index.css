@@ -1,0 +1,96 @@
+/* index.css */
+@import "tailwindcss";
+
+/* === Global Styles === */
+html, body {
+  min-height: 100%;
+  background-color: #f1f5f9; /* light mode gray */
+  color: #1f2937; /* default dark text for light mode */
+  transition: background-color 0.7s ease-in-out, color 0.7s ease-in-out;
+}
+
+/* === Dark Mode Theme: Black & Green === */
+.dark html,
+.dark body {
+  background-color: #000; /* pure black */
+  color: #c8ffb0; /* soft neon green text */
+}
+
+/* === Animations === */
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+
+/* Subtle gradient motion for accents */
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 5s ease infinite;
+}
+
+/* === Custom Dark Theme Colors === */
+.dark {
+  --accent-color: #00ff88; /* neon green */
+  --accent-light: #4aff9e; /* softer glow */
+  --accent-dark: #007a47;
+}
+
+.dark .bg-gradient-accent {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent-light));
+}
+
+.dark .border-accent {
+  border-color: var(--accent-color);
+}
+
+.dark .text-accent {
+  color: var(--accent-light);
+}
+
+.dark .hover\:text-accent:hover {
+  color: var(--accent-color);
+}
+
+/* Optional: ensure Tailwind bg-* classes don't override dark background */
+.dark .bg-purple-500,
+.dark .bg-purple-600,
+.dark .bg-purple-700 {
+  background-color: #000 !important;
+}
+
+.hover-spin:hover {
+  animation: spin-github 1.2s linear;
+}
+
+@keyframes spin-github {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
